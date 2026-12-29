@@ -28,3 +28,7 @@ No product roadmap is stated in the tree. Do not add one here.
 4. The icon path mismatch above is the only inconsistency found in this pass. It is noted so it is not rediscovered. It is not an approved task.
 5. This notes pass did not change runtime files, versions, or deploys. `main` was left at the SHA in Current state.
 6. Color values above are a second recorded mismatch (`#ece8e0` in the manifest, `#faf7f2` on the page). Same rule: noted, not an approved task.
+
+## In-app review (29 Dec 2026)
+
+Google Play in-app review added on dev and in the Android project ~/Projects/focaccia-capacitor. The helper recordCompletedBake() counts finished bakes in Capacitor Preferences (registered here for this; the app's own saves still use localStorage) and asks for a review from the 2nd finished bake, then at most once every 90 days. It only runs in the native Android app. Trigger: completeStep(), when the "Bake" step is marked Complete and the app moves on to "Rest", 1.5 seconds later. The final "Rest" step has its Complete button disabled, so it is never marked done. Android version bump and release build are still to do, after checking Play's latest versionCode. main is untouched until Marc approves.
